@@ -7,10 +7,11 @@ import {
 } from "@stacks/connect";
 import { useCallback, useEffect, useState } from "react";
 import { useAuthSession } from "@/providers/auth-session-provider";
+import config from "@/lib/config/client";
 
 async function _connectWallet(connected: boolean) {
   if (!connected) {
-    const response = await connect();
+    const response = await connect({ network: config.stacksNetwork });
     const account = response.addresses.find(
       (address) => address.symbol === "STX",
     );
@@ -105,7 +106,7 @@ export function useWallet() {
     return () => {
       window.removeEventListener("storage", handleStorageChange);
     };
-  }, [session, clearSession]);
+  }, [setSession, clearSession]);
 
   const disconnectWallet = useCallback(() => {
     disconnect();
